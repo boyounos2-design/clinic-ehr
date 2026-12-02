@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clinic EHR</title>
+<title>Dr. Refaat Clinic · دكتور رفعت كلينيك</title>
 <style>
 @font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Bold.ttf);font-weight:600 700;font-display:swap}
@@ -83,7 +83,7 @@ bdi,.mono{font-family:var(--mono);font-size:.92em}
 .split{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .split .plate{background:#0b0f14 url(assets/plate.jpg) center/cover no-repeat}
 .split .pane{display:flex;align-items:center;justify-content:center;padding:32px}
-.login{width:100%;max-width:400px}.login h1{font-size:2.6rem;line-height:1.1;margin:0 0 28px;color:var(--brand)}
+.logo-tag{display:block;font-size:.62em;font-weight:400;opacity:.7;line-height:1.2}@media(max-width:700px){.logo-tag{display:none}}.login{width:100%;max-width:400px}.login h1{font-size:2.6rem;line-height:1.1;margin:0 0 8px;color:var(--brand)}.login .tag{margin:0 0 28px;color:var(--muted,#5b6b73);font-size:1.05rem}
 @media(max-width:800px){.split{grid-template-columns:1fr}.split .plate{display:none}}
 html[lang=ar] *{letter-spacing:0!important;text-transform:none!important}
 html[lang=ar] body{line-height:1.75}
@@ -98,7 +98,7 @@ html[lang=ar] body{line-height:1.75}
 <script>
 "use strict";
 /* ───────── i18n ───────── */
-const T={en:{app:"Clinic EHR",login:"Sign in",user:"Username",pass:"Password",logout:"Sign out",search:"Search anything: name, phone, diagnosis, drug, date, scanned text…  ( / )",
+const T={en:{app:"Dr. Refaat Clinic",tag:"Specialist bone & joint care",login:"Sign in",user:"Username",pass:"Password",logout:"Sign out",search:"Search anything: name, phone, diagnosis, drug, date, scanned text…  ( / )",
 dash:"Dashboard",patients:"Patients",followups:"Follow-ups",results:"Search results",newPatient:"New patient",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",add:"Add",open:"Open",
 name:"Full name",dob:"Date of birth",age:"Age",phone:"Phone",address:"Address",gender:"Gender",male:"Male",female:"Female",other:"Other",unknown:"Unknown",nid:"National ID",
 overview:"Overview",history:"Past history",visits:"Visits",documents:"Documents",yrs:"yrs",mrn:"File #",
@@ -112,7 +112,7 @@ due:"Due",reason:"Reason",status:"Status",scheduled:"Scheduled",done:"Done",miss
 pCount:"Patients",vToday:"Visits today",fToday:"Follow-ups due today",fOver:"Overdue follow-ups",ocrQ:"Files in OCR queue",none:"Nothing here yet.",
 all:"All",patient:"Patient",history_t:"History",visit:"Visit",document:"Document",followup:"Follow-up",from:"From",to:"To",hits:"matches",noHits:"No matches.",
 confirm:"Are you sure?",saved:"Saved",failed:"Something went wrong",lang:"العربية",callPatient:"Call"},
-ar:{app:"نظام عيادة العظام",login:"تسجيل الدخول",user:"اسم المستخدم",pass:"كلمة المرور",logout:"خروج",search:"ابحث في كل شيء: اسم، هاتف، تشخيص، دواء، تاريخ، نص ممسوح…  ( / )",
+ar:{app:"دكتور رفعت كلينيك",tag:"عناية متخصصة بالعظام والمفاصل",login:"تسجيل الدخول",user:"اسم المستخدم",pass:"كلمة المرور",logout:"خروج",search:"ابحث في كل شيء: اسم، هاتف، تشخيص، دواء، تاريخ، نص ممسوح…  ( / )",
 dash:"الرئيسية",patients:"المرضى",followups:"المتابعات",results:"نتائج البحث",newPatient:"مريض جديد",save:"حفظ",cancel:"إلغاء",edit:"تعديل",del:"حذف",add:"إضافة",open:"فتح",
 name:"الاسم الكامل",dob:"تاريخ الميلاد",age:"السن",phone:"الهاتف",address:"العنوان",gender:"النوع",male:"ذكر",female:"أنثى",other:"آخر",unknown:"غير محدد",nid:"الرقم القومي",
 overview:"نظرة عامة",history:"التاريخ المرضي",visits:"الزيارات",documents:"المستندات",yrs:"سنة",mrn:"رقم الملف",
@@ -155,13 +155,13 @@ function logout(){S.token=null;S.user=null;localStorage.removeItem("tok");localS
 function render(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="ar"?"rtl":"ltr";document.title=t("app");
  const app=$("#app");if(!S.token){app.innerHTML=loginHtml();return}
  const tabs=[["dash",t("dash")],["patients",t("patients")],["followups",t("followups")]];
- app.innerHTML=`<header class="top"><span class="logo">${esc(t("app"))}</span>
+ app.innerHTML=`<header class="top"><span class="logo">${esc(t("app"))}<small class="logo-tag">${esc(t("tag"))}</small></span>
   <div class="sbox"><label class="sr" for="gs">${esc(t("search"))}</label><input id="gs" type="search" autocomplete="off" placeholder="${esc(t("search"))}" value="${esc(S.sq)}"></div>
   ${S.user.role==="admin"?`<button class="btn sm" data-a="settings">${esc(it("settings"))}</button>`:""}<button class="btn sm" data-a="account">${esc(it("account"))}</button><button class="btn sm" data-a="lang">${esc(t("lang"))}</button><button class="btn sm" data-a="logout" title="${esc(S.user.full_name)}">${esc(t("logout"))}</button></header>
   <nav class="tabs" aria-label="main">${tabs.map(([k,l])=>`<button data-a="nav" data-v="${k}" ${S.view===k?'aria-current="page"':""}>${esc(l)}</button>`).join("")}
   <button class="btn primary sm" data-a="intake" style="margin-inline-start:auto">${ICON_SHEET.replace(/22/g,"20")} ${esc(it("intake"))}</button><button class="btn sm" data-a="newPatient">+ ${esc(t("newPatient"))}</button></nav><main id="main" tabindex="-1"></main>`;
  view()}
-function loginHtml(){return `<div class="split"><div class="plate" role="img" aria-label="Trabecular stress lines"></div><div class="pane"><form class="login" id="lf"><h1>${esc(t("app"))}</h1>
+function loginHtml(){return `<div class="split"><div class="plate" role="img" aria-label="Trabecular stress lines"></div><div class="pane"><form class="login" id="lf"><h1>${esc(t("app"))}</h1><p class="tag">${esc(t("tag"))}</p>
  <label for="u">${esc(t("user"))}</label><input id="u" autocomplete="username" required autofocus>
  <label for="p">${esc(t("pass"))}</label><input id="p" type="password" autocomplete="current-password" required>
  <p id="le" class="pill bad" style="display:none" role="alert"></p>

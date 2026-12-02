@@ -1,4 +1,4 @@
-# Clinic EHR
+# Dr. Refaat Clinic — patient records system
 
 Patient-records app for an orthopedic clinic (Arabic / English, RTL). FastAPI + SQLite, no build step.
 
